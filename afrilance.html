@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afrilance - Freelance Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #22c55e; /* Green */
+            --secondary: #000000; /* Black */
+            --accent: #3b82f6; /* Blue */
+            --light: #ffffff; /* White */
+            --dark: #0f172a;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --gray: #6b7280;
+            --light-gray: #f1f5f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #16a34a;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--light);
+        }
+        
+        .btn-accent:hover {
+            background-color: #2563eb;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--light);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn-light {
+            background-color: var(--light);
+            color: var(--secondary);
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light-gray);
+        }
+        
+        /* Features Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            background-color: var(--light-gray);
+        }
+        
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .step-number {
+            background-color: var(--primary);
+            color: var(--secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Pricing Section */
+        .pricing-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .pricing-tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .pricing-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .pricing-content {
+            display: none;
+        }
+        
+        .pricing-content.active {
+            display: block;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .pricing-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .pricing-period {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .pricing-features i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        /* Country Pricing */
+        .country-pricing {
+            margin-top: 50px;
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .country-pricing h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+        
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .country-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .country-card h4 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--light-gray);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            background-color: var(--primary);
+            color: var(--secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .contact-form {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            background-color: var(--secondary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .dashboard-container {
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--secondary);
+            min-height: calc(100vh - 70px);
+            padding: 20px 0;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dashboard-content {
+            flex: 1;
+            padding: 30px;
+            background-color: var(--light-gray);
+        }
+        
+        .dashboard-section {
+            display: none;
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .dashboard-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background-color: var(--light);
+            color: var(--secondary);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Job Cards */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .job-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .job-meta span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .job-meta i {
+            margin-right: 5px;
+        }
+        
+        .job-description {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .job-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .skill-tag {
+            background-color: var(--light-gray);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--light);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page">
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    <span>Afrilance</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="login-btn">Log In</button>
+                    <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Find Freelance Talent Across Africa</h1>
+                <p>Connect with skilled professionals or find work opportunities on Africa's leading freelance platform.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-light" id="find-work-btn">Find Work</button>
+                    <button class="btn btn-outline" id="hire-talent-btn">Hire Talent</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Core Features</h2>
+                    <p>Everything you need to succeed in the freelance economy</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>User Profiles</h3>
+                        <p>Freelancers create profiles showcasing skills, experience, and portfolio to attract clients.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Job Posting</h3>
+                        <p>Clients can post jobs and receive proposals from qualified freelancers.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Messaging</h3>
+                        <p>Built-in communication between freelancers and clients for smooth collaboration.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Secure Payments</h3>
+                        <p>Integrated payment systems with escrow protection for both parties.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Reviews & Ratings</h3>
+                        <p>Clients rate freelancers after completed work to build reputation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Verification</h3>
+                        <p>Basic ID verification to ensure trust and security on the platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section how-it-works" id="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How Afrilance Works</h2>
+                    <p>Simple steps to get started on Africa's premier freelance platform</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Create Your Profile</h3>
+                            <p>Sign up as a freelancer or client. Freelancers build comprehensive profiles showcasing skills, experience, and portfolio. Clients set up their business profiles to attract the right talent.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Find Work or Talent</h3>
+                            <p>Freelancers browse available jobs and submit proposals. Clients post detailed job descriptions and review freelancer profiles to find the perfect match for their projects.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Collaborate & Communicate</h3>
+                            <p>Use our built-in messaging system to discuss project details, share files, and maintain clear communication throughout the project lifecycle.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Secure Payments</h3>
+                            <p>Clients fund projects through our secure escrow system. Payments are released to freelancers upon project completion, ensuring safety for both parties.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Review & Build Reputation</h3>
+                            <p>After project completion, clients leave reviews and ratings. Freelancers build their reputation on the platform, increasing their chances of getting hired for future projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="pricing">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Transparent Pricing</h2>
+                    <p>Choose the plan that works best for you</p>
+                </div>
+                
+                <div class="pricing-tabs">
+                    <div class="pricing-tab active" data-tab="freelancer">For Freelancers</div>
+                    <div class="pricing-tab" data-tab="client">For Clients</div>
+                </div>
+                
+                <div class="pricing-content active" id="freelancer-pricing">
+                    <div class="pricing-grid">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <div class="pricing-name">Free Tier</div>
+                                <div class="pricing-price">$0</div>
+                                <div class="pricing-period">per month</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Create profile and apply for up to 3 jobs/month</li>
+                                <li><i class="fas fa-check"></i> 10% commission per completed project</li>
+                                <li><i class="fas fa-check"></i> Basic messaging system</li>
+                                <li><i class="fas fa-check"></i> Standard search visibility</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                        </div>
+                        
+                        <div class="pricing-card featured">
+                            <div class="pricing-header">
+                                <div class="pricing-name">Pro Tier</div>
+                                <div class="pricing-price">$5-10</div>
+                                <div class="pricing-period">per month</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Unlimited job applications</li>
+                                <li><i class="fas fa-check"></i> Lower commission: 5% per project</li>
+                                <li><i class="fas fa-check"></i> Featured placement in search results</li>
+                                <li><i class="fas fa-check"></i> Advanced profile analytics</li>
+                                <li><i class="fas fa-check"></i> Priority customer support</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                        </div>
+                        
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <div class="pricing-name">Premium Tier</div>
+                                <div class="pricing-price">$20</div>
+                                <div class="pricing-period">per month</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Unlimited applications</li>
+                                <li><i class="fas fa-check"></i> 0% commission on first 5 projects/month</li>
+                                <li><i class="fas fa-check"></i> Advanced analytics (skills demand, earnings trends)</li>
+                                <li><i class="fas fa-check"></i> Priority support and early access to high-value projects</li>
+                                <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pricing-content" id="client-pricing">
+                    <div class="pricing-grid">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <div class="pricing-name">Free Client</div>
+                                <div class="pricing-price">$0</div>
+                                <div class="pricing-period">per month</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Post up to 2 jobs/month</li>
+                                <li><i class="fas fa-check"></i> 2% service fee per project</li>
+                                <li><i class="fas fa-check"></i> Basic candidate search</li>
+                                <li><i class="fas fa-check"></i> Standard job posting visibility</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                        </div>
+                        
+                        <div class="pricing-card featured">
+                            <div class="pricing-header">
+                                <div class="pricing-name">Verified/Enterprise</div>
+                                <div class="pricing-price">$10-30</div>
+                                <div class="pricing-period">per month</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Unlimited job postings</li>
+                                <li><i class="fas fa-check"></i> Lower service fee 0-1% per project</li>
+                                <li><i class="fas fa-check"></i> Access to top freelancers</li>
+                                <li><i class="fas fa-check"></i> Featured job postings</li>
+                                <li><i class="fas fa-check"></i> Advanced candidate filtering</li>
+                                <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-pricing">
+                    <h3>Country-Based Pricing for Freelancers</h3>
+                    <div class="country-grid">
+                        <div class="country-card">
+                            <h4>Namibia, South Africa</h4>
+                            <p>$5–$20/month</p>
+                        </div>
+                        <div class="country-card">
+                            <h4>Nigeria, Kenya</h4>
+                            <p>$3–$15/month</p>
+                        </div>
+                        <div class="country-card">
+                            <h4>Ghana, Tanzania</h4>
+                            <p>$3–$12/month</p>
+                        </div>
+                        <div class="country-card">
+                            <h4>Other African Countries</h4>
+                            <p>$2–$10/month</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-title" style="margin-top: 60px;">
+                    <h3>Value-Added Features</h3>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Boost Job Listing</h3>
+                        <p>Clients can pay a small fee ($1-$5) to "boost" their job to top of search results for increased visibility.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Profile Spotlight</h3>
+                        <p>Freelancers can pay a fee ($2-$10) to appear in top searches for a week and get more profile views.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Skills Certification</h3>
+                        <p>Optional micro-courses and test verification ($5-$20) to increase trust and visibility on the platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with the Afrilance team</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone</h3>
+                                <p>0812561167</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p>afrilance@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Location</h3>
+                                <p>Windhoek, Namibia</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Business Hours</h3>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                                <p>Saturday: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name</label>
+                                <input type="text" id="contact-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <input type="text" id="contact-subject" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Afrilance</h3>
+                        <p>Connecting African talent with global opportunities.</p>
+                    </div>
+                    <div class="footer-column">
+                        <h3>For Freelancers</h3>
+                        <ul>
+                            <li><a href="#">How to Find Work</a></li>
+                            <li><a href="#">Creating a Profile</a></li>
+                            <li><a href="#">Success Stories</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>For Clients</h3>
+                        <ul>
+                            <li><a href="#">How to Hire</a></li>
+                            <li><a href="#">Posting a Job</a></li>
+                            <li><a href="#">Payment Methods</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025Afrilance. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <div class="container header-container">
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                    <span>Afrilance</span>
+                </div>
+                <div class="auth-buttons">
+                    <span id="user-welcome" style="color: white; margin-right: 15px;"></span>
+                    <button class="btn btn-outline" id="logout-btn">Log Out</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" data-section="dashboard-home"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#" data-section="profile"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li><a href="#" data-section="jobs"><i class="fas fa-briefcase"></i> Find Jobs</a></li>
+                    <li><a href="#" data-section="my-jobs"><i class="fas fa-tasks"></i> My Jobs</a></li>
+                    <li><a href="#" data-section="post-job"><i class="fas fa-plus-circle"></i> Post a Job</a></li>
+                    <li><a href="#" data-section="messages"><i class="fas fa-comments"></i> Messages</a></li>
+                    <li><a href="#" data-section="payments"><i class="fas fa-credit-card"></i> Payments</a></li>
+                    <li><a href="#" data-section="verification"><i class="fas fa-shield-alt"></i> Verification</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Dashboard Home -->
+                <div class="dashboard-section active" id="dashboard-home">
+                    <div class="section-header">
+                        <h2>Dashboard</h2>
+                        <button class="btn btn-primary" id="post-job-btn">Post a Job</button>
+                    </div>
+                    <div class="stats-grid">
+                        <!-- Stats would go here -->
+                    </div>
+                    <h3>Recent Activity</h3>
+                    <!-- Recent activity would go here -->
+                </div>
+
+                <!-- Profile Section -->
+                <div class="dashboard-section" id="profile">
+                    <div class="section-header">
+                        <h2>My Profile</h2>
+                    </div>
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profile-name">John Doe</h2>
+                            <p id="profile-title">Web Developer & UI/UX Designer</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5 (12 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-tabs">
+                        <div class="profile-tab active" data-tab="about">About</div>
+                        <div class="profile-tab" data-tab="portfolio">Portfolio</div>
+                        <div class="profile-tab" data-tab="reviews">Reviews</div>
+                    </div>
+                    <div class="tab-content active" id="about-tab">
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="full-name">Full Name</label>
+                                <input type="text" id="full-name" class="form-control" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Professional Title</label>
+                                <input type="text" id="title" class="form-control" value="Web Developer & UI/UX Designer">
+                            </div>
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" class="form-control">Experienced web developer with 5+ years creating responsive websites and applications. Specialized in JavaScript, React, and Node.js.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="skills">Skills</label>
+                                <input type="text" id="skills" class="form-control" value="JavaScript, React, Node.js, HTML, CSS, UI/UX Design">
+                            </div>
+                            <div class="form-group">
+                                <label for="experience">Experience</label>
+                                <textarea id="experience" class="form-control">Senior Web Developer at Tech Solutions (2019-2023)
+Frontend Developer at Creative Agency (2017-2019)</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Jobs Section -->
+                <div class="dashboard-section" id="jobs">
+                    <div class="section-header">
+                        <h2>Find Jobs</h2>
+                        <div>
+                            <input type="text" class="form-control" placeholder="Search jobs..." style="width: 300px; display: inline-block;">
+                        </div>
+                    </div>
+                    <div class="jobs-grid" id="jobs-container">
+                        <!-- Job cards would be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Post Job Section -->
+                <div class="dashboard-section" id="post-job">
+                    <div class="section-header">
+                        <h2>Post a Job</h2>
+                    </div>
+                    <form id="post-job-form">
+                        <div class="form-group">
+                            <label for="job-title">Job Title</label>
+                            <input type="text" id="job-title" class="form-control" placeholder="e.g. Website Redesign" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-description">Job Description</label>
+                            <textarea id="job-description" class="form-control" placeholder="Describe the project in detail..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-skills">Required Skills (comma separated)</label>
+                            <input type="text" id="job-skills" class="form-control" placeholder="e.g. Web Design, UI/UX, Responsive" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-budget">Budget Range</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="job-budget-min" class="form-control" placeholder="Min" required>
+                                <input type="number" id="job-budget-max" class="form-control" placeholder="Max" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-category">Category</label>
+                            <select id="job-category" class="form-control" required>
+                                <option value="">Select a category</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="mobile-development">Mobile Development</option>
+                                <option value="graphic-design">Graphic Design</option>
+                                <option value="writing">Writing & Content</option>
+                                <option value="marketing">Digital Marketing</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Job</button>
+                    </form>
+                </div>
+
+                <!-- Messages Section -->
+                <div class="dashboard-section" id="messages">
+                    <div class="section-header">
+                        <h2>Messages</h2>
+                    </div>
+                    <div class="messages-container">
+                        <div class="conversations-list">
+                            <div class="conversation-item active">
+                                <div class="conversation-header">
+                                    <div class="conversation-name">Sarah Johnson</div>
+                                    <div class="conversation-time">10:30 AM</div>
+                                </div>
+                                <div class="conversation-preview">Hi, I'm interested in your web design services...</div>
+                            </div>
+                            <div class="conversation-item">
+                                <div class="conversation-header">
+                                    <div class="conversation-name">Mike Williams</div>
+                                    <div class="conversation-time">Yesterday</div>
+                                </div>
+                                <div class="conversation-preview">Thanks for the proposal. Let's schedule a call...</div>
+                            </div>
+                            <div class="conversation-item">
+                                <div class="conversation-header">
+                                    <div class="conversation-name">Tech Solutions Inc.</div>
+                                    <div class="conversation-time">2 days ago</div>
+                                </div>
+                                <div class="conversation-preview">We've reviewed your portfolio and would like to...</div>
+                            </div>
+                        </div>
+                        <div class="chat-area">
+                            <div class="chat-header">
+                                <h3>Sarah Johnson</h3>
+                                <p>Website Redesign Project</p>
+                            </div>
+                            <div class="chat-messages">
+                                <div class="message received">
+                                    Hi, I'm interested in your web design services for my company website. Can you tell me more about your process?
+                                    <div class="message-time">10:15 AM</div>
+                                </div>
+                                <div class="message sent">
+                                    Sure! I typically start with a discovery call to understand your needs, then create wireframes before moving to design mockups.
+                                    <div class="message-time">10:20 AM</div>
+                                </div>
+                                <div class="message received">
+                                    That sounds good. How long does a typical website redesign take?
+                                    <div class="message-time">10:25 AM</div>
+                                </div>
+                                <div class="message sent">
+                                    It usually takes 3-4 weeks depending on the complexity and number of revisions needed.
+                                    <div class="message-time">10:30 AM</div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" placeholder="Type your message...">
+                                <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payments Section -->
+                <div class="dashboard-section" id="payments">
+                    <div class="section-header">
+                        <h2>Payments</h2>
+                    </div>
+                    <h3>Select Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option selected">
+                            <div class="payment-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h4>Flutterwave</h4>
+                            <p>Secure payments across Africa</p>
+                        </div>
+                        <div class="payment-option">
+                            <div class="payment-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h4>Paystack</h4>
+                            <p>Modern payments for Africa</p>
+                        </div>
+                        <div class="payment-option">
+                            <div class="payment-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4>M-Pesa</h4>
+                            <p>Mobile money for East Africa</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount ($)</label>
+                        <input type="number" id="amount" class="form-control" value="500">
+                    </div>
+                    <button class="btn btn-primary">Proceed to Payment</button>
+                </div>
+
+                <!-- Verification Section -->
+                <div class="dashboard-section" id="verification">
+                    <div class="section-header">
+                        <h2>Account Verification</h2>
+                    </div>
+                    <div class="verification-steps">
+                        <div class="verification-step completed">
+                            <div class="step-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="step-label">Email</div>
+                        </div>
+                        <div class="verification-step active">
+                            <div class="step-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="step-label">ID Upload</div>
+                        </div>
+                        <div class="verification-step">
+                            <div class="step-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="step-label">Verification</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="id-type">ID Type</label>
+                        <select id="id-type" class="form-control">
+                            <option>National ID</option>
+                            <option>Passport</option>
+                            <option>Driver's License</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="id-upload">Upload ID Document</label>
+                        <input type="file" id="id-upload" class="form-control">
+                    </div>
+                    <button class="btn btn-primary">Submit for Verification</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border-radius: 8px; width: 400px; max-width: 90%;">
+            <h2 style="margin-bottom: 20px;">Log In to Afrilance</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">Log In</button>
+                <p style="text-align: center;">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </form>
+            <button id="close-login" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.2rem; cursor: pointer;">×</button>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border-radius: 8px; width: 400px; max-width: 90%;">
+            <h2 style="margin-bottom: 20px;">Join Afrilance</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-type">I am a:</label>
+                    <select id="user-type" class="form-control">
+                        <option>Freelancer</option>
+                        <option>Client</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">Create Account</button>
+                <p style="text-align: center;">Already have an account? <a href="#" id="show-login">Log in</a></p>
+            </form>
+            <button id="close-signup" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.2rem; cursor: pointer;">×</button>
+        </div>
+    </div>
+
+    <script>
+        // Database Simulation (in a real app, this would be a backend API)
+        const database = {
+            users: [
+                { id: 1, email: 'freelancer@example.com', password: 'password', name: 'John Doe', type: 'freelancer', title: 'Web Developer & UI/UX Designer' },
+                { id: 2, email: 'client@example.com', password: 'password', name: 'Sarah Johnson', type: 'client', title: 'Business Owner' }
+            ],
+            jobs: [
+                { 
+                    id: 1, 
+                    clientId: 2, 
+                    title: 'Website Redesign', 
+                    description: 'Looking for a web designer to redesign our company website. Must have experience with modern design trends and responsive layouts.', 
+                    skills: 'Web Design, UI/UX, Responsive', 
+                    budgetMin: 500, 
+                    budgetMax: 800, 
+                    category: 'web-development',
+                    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) // 2 days ago
+                },
+                { 
+                    id: 2, 
+                    clientId: 2, 
+                    title: 'Mobile App Development', 
+                    description: 'Need a React Native developer to build a cross-platform mobile app. Experience with Firebase and payment integration required.', 
+                    skills: 'React Native, Firebase, Mobile', 
+                    budgetMin: 1500, 
+                    budgetMax: 2500, 
+                    category: 'mobile-development',
+                    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000) // 5 days ago
+                }
+            ],
+            currentUser: null
+        };
+
+        // DOM Elements
+        const landingPage = document.getElementById('landing-page');
+        const dashboard = document.getElementById('dashboard');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const loginModal = document.getElementById('login-modal');
+        const signupModal = document.getElementById('signup-modal');
+        const closeLogin = document.getElementById('close-login');
+        const closeSignup = document.getElementById('close-signup');
+        const showSignup = document.getElementById('show-signup');
+        const showLogin = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        const dashboardSections = document.querySelectorAll('.dashboard-section');
+        const profileTabs = document.querySelectorAll('.profile-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const postJobForm = document.getElementById('post-job-form');
+        const jobsContainer = document.getElementById('jobs-container');
+        const userWelcome = document.getElementById('user-welcome');
+        const profileName = document.getElementById('profile-name');
+        const profileTitle = document.getElementById('profile-title');
+        const pricingTabs = document.querySelectorAll('.pricing-tab');
+        const pricingContents = document.querySelectorAll('.pricing-content');
+        const contactForm = document.getElementById('contact-form');
+
+        // Show Login Modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Show Signup Modal
+        signupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+        });
+
+        // Close Modals
+        closeLogin.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+
+        closeSignup.addEventListener('click', () => {
+            signupModal.style.display = 'none';
+        });
+
+        // Switch between Login and Signup modals
+        showSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Login Form Submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Find user in database
+            const user = database.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                database.currentUser = user;
+                landingPage.style.display = 'none';
+                dashboard.style.display = 'block';
+                loginModal.style.display = 'none';
+                
+                // Update UI with user info
+                userWelcome.textContent = `Welcome, ${user.name}`;
+                profileName.textContent = user.name;
+                profileTitle.textContent = user.title || '';
+                
+                // Load jobs if user is a freelancer
+                if (user.type === 'freelancer') {
+                    loadJobs();
+                }
+            } else {
+                alert('Invalid email or password');
+            }
+        });
+
+        // Signup Form Submission
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const userType = document.getElementById('user-type').value;
+            
+            // Check if user already exists
+            const existingUser = database.users.find(u => u.email === email);
+            if (existingUser) {
+                alert('User with this email already exists');
+
+
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: database.users.length + 1,
+                email,
+                password,
+                name,
+                type: userType.toLowerCase(),
+                title: userType === 'Freelancer' ? 'Freelancer' : 'Client'
+            };
+            
+            database.users.push(newUser);
+            database.currentUser = newUser;
+            
+            landingPage.style.display = 'none';
+            dashboard.style.display = 'block';
+            signupModal.style.display = 'none';
+            
+            // Update UI with user info
+            userWelcome.textContent = `Welcome, ${newUser.name}`;
+            profileName.textContent = newUser.name;
+            profileTitle.textContent = newUser.title;
+            
+            alert('Account created successfully!');
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            database.currentUser = null;
+            dashboard.style.display = 'none';
+            landingPage.style.display = 'block';
+        });
+
+        // Dashboard Navigation
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Get the target section
+                const targetSection = link.getAttribute('data-section');
+                
+                // Hide all sections
+                dashboardSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                document.getElementById(targetSection).classList.add('active');
+                
+                // Load jobs if navigating to jobs section
+                if (targetSection === 'jobs' && database.currentUser && database.currentUser.type === 'freelancer') {
+                    loadJobs();
+                }
+            });
+        });
+
+
+        
+
+        // Profile Tabs
+        profileTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                profileTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Get the target tab content
+                const targetTab = tab.getAttribute('data-tab');
+                
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show target tab content
+                document.getElementById(`${targetTab}-tab`).classList.add('active');
+            });
+        });
+
+        // Payment Options Selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                paymentOptions.forEach(o => o.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+            });
+        });
+
+        // Pricing Tabs
+        pricingTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                pricingTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Get the target tab content
+                const targetTab = tab.getAttribute('data-tab');
+                
+                // Hide all tab contents
+                pricingContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show target tab content
+                document.getElementById(`${targetTab}-pricing`).classList.add('active');
+            });
+        });
+
+        // Post Job Button
+        document.getElementById('post-job-btn').addEventListener('click', () => {
+            // Navigate to post job section
+            sidebarLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="post-job"]').classList.add('active');
+            
+            dashboardSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('post-job').classList.add('active');
+        });
+
+        // Post Job Form Submission
+        postJobForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!database.currentUser || database.currentUser.type !== 'client') {
+                alert('Only clients can post jobs');
+                return;
+            }
+            
+            const title = document.getElementById('job-title').value;
+            const description = document.getElementById('job-description').value;
+            const skills = document.getElementById('job-skills').value;
+            const budgetMin = document.getElementById('job-budget-min').value;
+            const budgetMax = document.getElementById('job-budget-max').value;
+            const category = document.getElementById('job-category').value;
+            
+            // Create new job
+            const newJob = {
+                id: database.jobs.length + 1,
+                clientId: database.currentUser.id,
+                title,
+                description,
+                skills,
+                budgetMin: parseInt(budgetMin),
+                budgetMax: parseInt(budgetMax),
+                category,
+                createdAt: new Date()
+            };
+            
+            database.jobs.push(newJob);
+            
+            // Reset form
+            postJobForm.reset();
+            
+            alert('Job posted successfully!');
+            
+            // If user is a freelancer, reload jobs
+            if (database.currentUser.type === 'freelancer') {
+                loadJobs();
+            }
+        });
+
+        // Contact Form Submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            contactForm.reset();
+        });
+
+        // Find Work and Hire Talent buttons
+        document.getElementById('find-work-btn').addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+        });
+
+        document.getElementById('hire-talent-btn').addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+        });
+
+        // Load Jobs Function
+        function loadJobs() {
+            jobsContainer.innerHTML = '';
+            
+            if (database.jobs.length === 0) {
+                jobsContainer.innerHTML = '<p>No jobs available at the moment.</p>';
+                return;
+            }
+            
+            database.jobs.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                
+                // Format date
+                const date = new Date(job.createdAt);
+                const daysAgo = Math.floor((new Date() - date) / (1000 * 60 * 60 * 24));
+                const timeText = daysAgo === 0 ? 'Today' : daysAgo === 1 ? '1 day ago' : `${daysAgo} days ago`;
+                
+                // Get client name
+                const client = database.users.find(u => u.id === job.clientId);
+                const clientName = client ? client.name : 'Unknown Client';
+                
+                jobCard.innerHTML = `
+                    <h3>${job.title}</h3>
+                    <div class="job-meta">
+                        <span><i class="fas fa-user"></i> ${clientName}</span>
+                        <span><i class="fas fa-clock"></i> ${timeText}</span>
+                        <span><i class="fas fa-money-bill-wave"></i> $${job.budgetMin}-$${job.budgetMax}</span>
+                    </div>
+                    <div class="job-description">
+                        ${job.description}
+                    </div>
+                    <div class="job-skills">
+                        ${job.skills.split(',').map(skill => `<span class="skill-tag">${skill.trim()}</span>`).join('')}
+                    </div>
+                    <button class="btn btn-primary">Submit Proposal</button>
+                `;
+                
+                jobsContainer.appendChild(jobCard);
+            });
+        }
+
+        // Initialize the app
+        function init() {
+            // Check if user is already logged in (for demo purposes)
+            // In a real app, this would check for a stored token
+            if (database.currentUser) {
+                landingPage.style.display = 'none';
+                dashboard.style.display = 'block';
+                userWelcome.textContent = `Welcome, ${database.currentUser.name}`;
+                profileName.textContent = database.currentUser.name;
+                profileTitle.textContent = database.currentUser.title || '';
+                
+                if (database.currentUser.type === 'freelancer') {
+                    loadJobs();
+                }
+            }
+        }
+
+        // Run initialization
+        init();
+
+
+
+        
+    </script>
+</body>
+</html>
